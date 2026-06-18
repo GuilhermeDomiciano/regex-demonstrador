@@ -57,8 +57,8 @@ function SlideHierarchy({ slide }) {
       <h2 className="slide-title">{slide.title}</h2>
       <p className="slide-body" dangerouslySetInnerHTML={{ __html: mdBold(slide.body) }} />
       <div className="hierarchy">
-        {[...slide.levels].reverse().map((l) => (
-          <div key={l.num} className="hierarchy-level" style={{ '--lvl-color': l.color, width: `${55 + l.num * 12}%` }}>
+        {slide.levels.map((l) => (
+          <div key={l.num} className="hierarchy-level" style={{ '--lvl-color': l.color, width: `${91 - l.num * 9}%` }}>
             <span className="hierarchy-num">Tipo {l.num}</span>
             <span className="hierarchy-label">{l.label}</span>
             <span className="hierarchy-example">{l.example}</span>
