@@ -5,6 +5,7 @@ import HighlightedText from './components/HighlightedText.jsx'
 import MatchResults from './components/MatchResults.jsx'
 import ExamplesPanel from './components/ExamplesPanel.jsx'
 import CheatSheet from './components/CheatSheet.jsx'
+import SlidesPage from './pages/SlidesPage.jsx'
 import { useRegex } from './hooks/useRegex.js'
 
 const DEFAULT_PATTERN = '[\\w.+-]+@[\\w-]+\\.[\\w.]+'
@@ -16,6 +17,7 @@ export default function App() {
   const [flags, setFlags] = useState(DEFAULT_FLAGS)
   const [text, setText] = useState(DEFAULT_TEXT)
   const [tab, setTab] = useState('examples')
+  const [showSlides, setShowSlides] = useState(false)
 
   const { matches, error, segments } = useRegex(pattern, flags, text)
 
@@ -25,13 +27,20 @@ export default function App() {
     setText(text)
   }
 
+  if (showSlides) return <SlidesPage onClose={() => setShowSlides(false)} />
+
   return (
     <div className="app">
       <header className="app-header">
-        <h1 className="app-title">
-          <span className="title-slash">/</span>Regex<span className="title-slash">/</span>
-        </h1>
-        <p className="app-subtitle">Demonstrador Interativo de Expressões Regulares</p>
+        <div className="header-left">
+          <h1 className="app-title">
+            <span className="title-slash">/</span>Regex<span className="title-slash">/</span>
+          </h1>
+          <p className="app-subtitle">Demonstrador Interativo de Expressões Regulares</p>
+        </div>
+        <button className="slides-btn" onClick={() => setShowSlides(true)}>
+          ▶ Apresentação
+        </button>
       </header>
 
       <main className="app-main">
